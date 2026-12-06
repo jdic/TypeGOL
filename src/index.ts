@@ -34,6 +34,6 @@ export type {
 } from '@/types/global'
 
 /**
- * Versión pública del motor Game of Life v2.
+ * Versión pública del motor.
  */
 export const ENGINE_VERSION = '0.1.0'
