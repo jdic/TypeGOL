@@ -1,4 +1,9 @@
 export {
+    assertCoordinateWithinBounds,
+    isCoordinateWithinBounds,
+    toLinearIndex,
+} from '@/utils/CoordinateValidator'
+export {
     createGenerationCount,
     createHistoryCapacity,
     createTicksPerSecond,
@@ -32,6 +37,7 @@ export type {
     GridWidth,
     IGrid,
 } from '@/types/global'
+export { Grid } from '@/core/Grid'
 
 /**
  * Versión pública del motor.
