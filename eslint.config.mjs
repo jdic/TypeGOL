@@ -1,14 +1,14 @@
-import js from "@eslint/js";
-import stylistic from "@stylistic/eslint-plugin";
-import { defineConfig } from "eslint/config";
-import tseslint from "typescript-eslint";
+import js from "@eslint/js"
+import stylistic from "@stylistic/eslint-plugin"
+import { defineConfig } from "eslint/config"
+import tseslint from "typescript-eslint"
 
 const stylisticAllmanRules = {
     "curly": ["error", "all"],
     "@stylistic/brace-style": ["error", "allman", { allowSingleLine: false }],
     "@stylistic/indent": ["error", 4, { SwitchCase: 1 }],
     "@stylistic/quotes": ["error", "double", { avoidEscape: true }],
-    "@stylistic/semi": ["error", "always"],
+    "@stylistic/semi": ["error", "never"],
     "@stylistic/linebreak-style": ["error", "unix"],
     "@stylistic/eol-last": ["error", "always"],
     "@stylistic/no-trailing-spaces": "error",
@@ -30,16 +30,16 @@ const stylisticAllmanRules = {
         "error",
         {
             multiline: {
-                delimiter: "semi",
-                requireLast: true,
+                delimiter: "none",
+                requireLast: false,
             },
             singleline: {
-                delimiter: "semi",
+                delimiter: "comma",
                 requireLast: false,
             },
         },
     ],
-};
+}
 
 export default defineConfig(
     {
@@ -108,4 +108,4 @@ export default defineConfig(
             ...stylisticAllmanRules,
         },
     },
-);
+)
