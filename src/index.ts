@@ -3,6 +3,7 @@ export {
     isCoordinateWithinBounds,
     toLinearIndex,
 } from '@/utils/CoordinateValidator'
+export { BoundedBoundary, ToroidalBoundary } from '@/rules/BoundaryStrategy'
 export {
     createGenerationCount,
     createHistoryCapacity,
