@@ -4,6 +4,11 @@ export {
   toLinearIndex,
 } from '@/utils/CoordinateValidator'
 export { BoundedBoundary, ToroidalBoundary } from '@/rules/BoundaryStrategy'
+export { CustomBSRule, parseRuleNotation } from '@/rules/CustomBSRule'
+export type { ParsedRuleNotation } from '@/rules/CustomBSRule'
+export { BaseRuleStrategy } from '@/rules/BaseRuleStrategy'
+export { HighLifeRule } from '@/rules/HighLifeRule'
+export { ConwayRule } from '@/rules/ConwayRule'
 export {
   createGenerationCount,
   createHistoryCapacity,
