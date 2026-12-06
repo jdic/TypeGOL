@@ -54,12 +54,12 @@ export type HistoryCapacity = number & { readonly [HISTORY_CAPACITY_BRAND]: 'His
  */
 export function createGridWidth(value: number): GridWidth
 {
-    if (!Number.isInteger(value) || value < 1)
-    {
-        throw new RangeError(`GridWidth must be an integer >= 1, received: ${String(value)}`)
-    }
+  if (!Number.isInteger(value) || value < 1)
+  {
+    throw new RangeError(`GridWidth must be an integer >= 1, received: ${String(value)}`)
+  }
 
-    return value as GridWidth
+  return value as GridWidth
 }
 
 /**
@@ -67,12 +67,12 @@ export function createGridWidth(value: number): GridWidth
  */
 export function createGridHeight(value: number): GridHeight
 {
-    if (!Number.isInteger(value) || value < 1)
-    {
-        throw new RangeError(`GridHeight must be an integer >= 1, received: ${String(value)}`)
-    }
+  if (!Number.isInteger(value) || value < 1)
+  {
+    throw new RangeError(`GridHeight must be an integer >= 1, received: ${String(value)}`)
+  }
 
-    return value as GridHeight
+  return value as GridHeight
 }
 
 /**
@@ -80,12 +80,12 @@ export function createGridHeight(value: number): GridHeight
  */
 export function createGenerationCount(value: number): GenerationCount
 {
-    if (!Number.isInteger(value) || value < 0)
-    {
-        throw new RangeError(`GenerationCount must be an integer >= 0, received: ${String(value)}`)
-    }
+  if (!Number.isInteger(value) || value < 0)
+  {
+    throw new RangeError(`GenerationCount must be an integer >= 0, received: ${String(value)}`)
+  }
 
-    return value as GenerationCount
+  return value as GenerationCount
 }
 
 /**
@@ -93,12 +93,12 @@ export function createGenerationCount(value: number): GenerationCount
  */
 export function createTicksPerSecond(value: number): TicksPerSecond
 {
-    if (!Number.isFinite(value) || value <= 0)
-    {
-        throw new RangeError(`TicksPerSecond must be a finite number > 0, received: ${String(value)}`)
-    }
+  if (!Number.isFinite(value) || value <= 0)
+  {
+    throw new RangeError(`TicksPerSecond must be a finite number > 0, received: ${String(value)}`)
+  }
 
-    return value as TicksPerSecond
+  return value as TicksPerSecond
 }
 
 /**
@@ -106,12 +106,12 @@ export function createTicksPerSecond(value: number): TicksPerSecond
  */
 export function createHistoryCapacity(value: number): HistoryCapacity
 {
-    if (!Number.isInteger(value) || value < 0)
-    {
-        throw new RangeError(`HistoryCapacity must be an integer >= 0, received: ${String(value)}`)
-    }
+  if (!Number.isInteger(value) || value < 0)
+  {
+    throw new RangeError(`HistoryCapacity must be an integer >= 0, received: ${String(value)}`)
+  }
 
-    return value as HistoryCapacity
+  return value as HistoryCapacity
 }
 
 /**
@@ -124,9 +124,9 @@ export type Coordinate = readonly [x: number, y: number]
  */
 export interface PatternMetadata
 {
-    readonly name?: string
-    readonly author?: string
-    readonly comments: readonly string[]
+  readonly name?: string
+  readonly author?: string
+  readonly comments: readonly string[]
 }
 
 /**
@@ -134,11 +134,11 @@ export interface PatternMetadata
  */
 export interface ParsedPattern
 {
-    readonly width: GridWidth
-    readonly height: GridHeight
-    readonly cells: readonly Coordinate[]
-    readonly rule?: RuleNotation
-    readonly metadata: PatternMetadata
+  readonly width: GridWidth
+  readonly height: GridHeight
+  readonly cells: readonly Coordinate[]
+  readonly rule?: RuleNotation
+  readonly metadata: PatternMetadata
 }
 
 /**
@@ -146,12 +146,12 @@ export interface ParsedPattern
  */
 export interface IReadonlyGrid
 {
-    readonly width: GridWidth
-    readonly height: GridHeight
-    readonly size: number
-    getCell(x: number, y: number): CellState
-    getRawBuffer(): Readonly<Uint8Array>
-    countAliveCells(): number
+  readonly width: GridWidth
+  readonly height: GridHeight
+  readonly size: number
+  getCell(x: number, y: number): CellState
+  getRawBuffer(): Readonly<Uint8Array>
+  countAliveCells(): number
 }
 
 /**
@@ -159,11 +159,11 @@ export interface IReadonlyGrid
  */
 export interface IGrid extends IReadonlyGrid
 {
-    setCell(x: number, y: number, state: CellState): void
-    setNextCell(x: number, y: number, state: CellState): void
-    swapBuffers(): void
-    clear(): void
-    loadFromBuffer(source: Readonly<Uint8Array>): void
+  setCell(x: number, y: number, state: CellState): void
+  setNextCell(x: number, y: number, state: CellState): void
+  swapBuffers(): void
+  clear(): void
+  loadFromBuffer(source: Readonly<Uint8Array>): void
 }
 
 /**
@@ -171,8 +171,8 @@ export interface IGrid extends IReadonlyGrid
  */
 export interface IRuleStrategy
 {
-    readonly notation: RuleNotation
-    computeNextState(currentState: CellState, aliveNeighbors: number): CellState
+  readonly notation: RuleNotation
+  computeNextState(currentState: CellState, aliveNeighbors: number): CellState
 }
 
 /**
@@ -180,15 +180,15 @@ export interface IRuleStrategy
  */
 export interface IBoundaryStrategy
 {
-    readonly type: BoundaryType
-    resolveIndex(x: number, y: number, width: number, height: number): number
-    countAliveNeighbors(
-        buffer: Readonly<Uint8Array>,
-        x: number,
-        y: number,
-        width: number,
-        height: number,
-    ): number
+  readonly type: BoundaryType
+  resolveIndex(x: number, y: number, width: number, height: number): number
+  countAliveNeighbors(
+    buffer: Readonly<Uint8Array>,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+  ): number
 }
 
 /**
@@ -196,13 +196,13 @@ export interface IBoundaryStrategy
  */
 export interface SimulationConfig
 {
-    readonly width: GridWidth
-    readonly height: GridHeight
-    readonly rule: IRuleStrategy
-    readonly boundary: IBoundaryStrategy
-    readonly ticksPerSecond: TicksPerSecond
-    readonly historyCapacity: HistoryCapacity
-    readonly enableSnapshots: boolean
+  readonly width: GridWidth
+  readonly height: GridHeight
+  readonly rule: IRuleStrategy
+  readonly boundary: IBoundaryStrategy
+  readonly ticksPerSecond: TicksPerSecond
+  readonly historyCapacity: HistoryCapacity
+  readonly enableSnapshots: boolean
 }
 
 /**
@@ -210,11 +210,11 @@ export interface SimulationConfig
  */
 export interface SimulationMetrics
 {
-    readonly status: SimulationStatus
-    readonly generation: GenerationCount
-    readonly aliveCells: number
-    readonly ticksPerSecond: TicksPerSecond
-    readonly cyclePeriod?: number
+  readonly status: SimulationStatus
+  readonly generation: GenerationCount
+  readonly aliveCells: number
+  readonly ticksPerSecond: TicksPerSecond
+  readonly cyclePeriod?: number
 }
 
 /**
@@ -222,11 +222,11 @@ export interface SimulationMetrics
  */
 export type CycleDetectionResult =
     | {
-        readonly detected: true
-        readonly period: number
+      readonly detected: true
+      readonly period: number
     }
     | {
-        readonly detected: false
+      readonly detected: false
     }
 
 /**
@@ -234,15 +234,15 @@ export type CycleDetectionResult =
  */
 export interface ISimulationStateService
 {
-    getStatus(): SimulationStatus
-    getGeneration(): GenerationCount
-    getAliveCells(): number
-    getCyclePeriod(): number | undefined
-    setStatus(status: SimulationStatus): void
-    setCyclePeriod(period: number | undefined): void
-    recordStep(aliveCells: number): void
-    restoreGeneration(generation: GenerationCount, aliveCells: number): void
-    reset(aliveCells?: number): void
+  getStatus(): SimulationStatus
+  getGeneration(): GenerationCount
+  getAliveCells(): number
+  getCyclePeriod(): number | undefined
+  setStatus(status: SimulationStatus): void
+  setCyclePeriod(period: number | undefined): void
+  recordStep(aliveCells: number): void
+  restoreGeneration(generation: GenerationCount, aliveCells: number): void
+  reset(aliveCells?: number): void
 }
 
 /**
@@ -250,12 +250,12 @@ export interface ISimulationStateService
  */
 export interface IHistoryService
 {
-    readonly capacity: HistoryCapacity
-    readonly snapshotsEnabled: boolean
-    record(hash: bigint, buffer?: Readonly<Uint8Array>): CycleDetectionResult
-    canUndo(): boolean
-    undo(targetBuffer: Uint8Array): boolean
-    clear(): void
+  readonly capacity: HistoryCapacity
+  readonly snapshotsEnabled: boolean
+  record(hash: bigint, buffer?: Readonly<Uint8Array>): CycleDetectionResult
+  canUndo(): boolean
+  undo(targetBuffer: Uint8Array): boolean
+  clear(): void
 }
 
 /**
@@ -283,9 +283,9 @@ export type InputCommandHandler = (command: InputCommand) => void
  */
 export interface IRenderService
 {
-    init(): void
-    render(grid: IReadonlyGrid, metrics: SimulationMetrics): void
-    dispose(): void
+  init(): void
+  render(grid: IReadonlyGrid, metrics: SimulationMetrics): void
+  dispose(): void
 }
 
 /**
@@ -293,6 +293,6 @@ export interface IRenderService
  */
 export interface IInputService
 {
-    start(onCommand: InputCommandHandler): void
-    stop(): void
+  start(onCommand: InputCommandHandler): void
+  stop(): void
 }
