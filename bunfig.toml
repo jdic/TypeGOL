@@ -1,0 +1,4 @@
+[test]
+coverageSkipTestFiles = true
+coverageDir = "coverage"
+coverageThreshold = { line = 0.85, function = 0.85 }

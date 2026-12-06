@@ -1,0 +1,26 @@
+{
+  "name": "gameoflife-v2",
+  "version": "0.1.0",
+  "description": "Motor de autómata celular Game of Life fuertemente tipado, zero-allocation y sin dependencias de runtime.",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "bun run app.ts",
+    "typecheck": "bun check",
+    "test": "bun test",
+    "test:coverage": "bun test --coverage",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "bench": "bun run benchmarks/simulation.bench.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
