@@ -1,4 +1,9 @@
 export {
+  DEFAULT_CONFIG_VALUES,
+  createDefaultConfig,
+  SIMULATION_LIMITS,
+} from '@/config/defaults'
+export {
   assertCoordinateWithinBounds,
   isCoordinateWithinBounds,
   toLinearIndex,
@@ -7,6 +12,7 @@ export { BoundedBoundary, ToroidalBoundary } from '@/rules/BoundaryStrategy'
 export { CustomBSRule, parseRuleNotation } from '@/rules/CustomBSRule'
 export type { ParsedRuleNotation } from '@/rules/CustomBSRule'
 export { BaseRuleStrategy } from '@/rules/BaseRuleStrategy'
+export { ConfigBuilder } from '@/config/ConfigBuilder'
 export { HighLifeRule } from '@/rules/HighLifeRule'
 export { ConwayRule } from '@/rules/ConwayRule'
 export {
