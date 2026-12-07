@@ -1,3 +1,8 @@
+export type {
+  SimulationEngineDependencies,
+  LoadCoordinatesOptions,
+  LoadPatternOptions,
+} from '@/core/SimulationEngine'
 export { SimulationStateService } from '@/services/SimulationStateService'
 export {
   DEFAULT_CONFIG_VALUES,
@@ -11,6 +16,7 @@ export {
 } from '@/utils/CoordinateValidator'
 export { BoundedBoundary, ToroidalBoundary } from '@/rules/BoundaryStrategy'
 export { CustomBSRule, parseRuleNotation } from '@/rules/CustomBSRule'
+export { SimulationEngine } from '@/core/SimulationEngine'
 export { hashGrid, hashGridBuffer } from '@/utils/GridHasher'
 export { HistoryService } from '@/services/HistoryService'
 export type { ParsedRuleNotation } from '@/rules/CustomBSRule'
