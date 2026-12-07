@@ -1,3 +1,4 @@
+export { SimulationStateService } from '@/services/SimulationStateService'
 export {
   DEFAULT_CONFIG_VALUES,
   createDefaultConfig,
@@ -11,6 +12,7 @@ export {
 export { BoundedBoundary, ToroidalBoundary } from '@/rules/BoundaryStrategy'
 export { CustomBSRule, parseRuleNotation } from '@/rules/CustomBSRule'
 export { hashGrid, hashGridBuffer } from '@/utils/GridHasher'
+export { HistoryService } from '@/services/HistoryService'
 export type { ParsedRuleNotation } from '@/rules/CustomBSRule'
 export { BaseRuleStrategy } from '@/rules/BaseRuleStrategy'
 export { ConfigBuilder } from '@/config/ConfigBuilder'
