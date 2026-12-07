@@ -10,10 +10,12 @@ export {
 } from '@/utils/CoordinateValidator'
 export { BoundedBoundary, ToroidalBoundary } from '@/rules/BoundaryStrategy'
 export { CustomBSRule, parseRuleNotation } from '@/rules/CustomBSRule'
+export { hashGrid, hashGridBuffer } from '@/utils/GridHasher'
 export type { ParsedRuleNotation } from '@/rules/CustomBSRule'
 export { BaseRuleStrategy } from '@/rules/BaseRuleStrategy'
 export { ConfigBuilder } from '@/config/ConfigBuilder'
 export { HighLifeRule } from '@/rules/HighLifeRule'
+export { TimeManager } from '@/utils/TimeManager'
 export { ConwayRule } from '@/rules/ConwayRule'
 export {
   createGenerationCount,
