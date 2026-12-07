@@ -4,8 +4,158 @@ import { defineConfig } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 import js from '@eslint/js'
 
+const preferArrowFunctionRule = {
+  meta: {
+    type: 'suggestion',
+    docs: {
+      description: 'Require arrow functions instead of function declarations or expressions',
+    },
+    fixable: 'code',
+    schema: [],
+  },
+  create: (context) =>
+  {
+    const { sourceCode } = context
+    const scopeStack = []
+
+    const enterScope = () =>
+    {
+      scopeStack.push({ usesDynamicBinding: false })
+    }
+
+    const markDynamicBinding = () =>
+    {
+      const current = scopeStack[scopeStack.length - 1]
+
+      if (current !== undefined)
+      {
+        current.usesDynamicBinding = true
+      }
+    }
+
+    const exitAndValidate = (node) =>
+    {
+      const scope = scopeStack.pop()
+
+      if (node.generator || scope === undefined)
+      {
+        return
+      }
+
+      const { parent } = node
+
+      if (node.type === 'FunctionDeclaration')
+      {
+        if (node.id === null)
+        {
+          return
+        }
+
+        const isDefaultExport = parent !== undefined && parent.type === 'ExportDefaultDeclaration'
+        const funcName = node.id.name
+
+        context.report({
+          node,
+          message: `Use arrow function "const ${funcName} = (...) =>" instead of "function ${funcName}".`,
+          fix: scope.usesDynamicBinding || isDefaultExport
+            ? null
+            : (fixer) =>
+            {
+              const sigStartNode = node.typeParameters ?? sourceCode.getTokenAfter(
+                node.id,
+                (token) => token.value === '(',
+              )
+              const lastBeforeBody = sourceCode.getTokenBefore(node.body)
+
+              if (sigStartNode === null || lastBeforeBody === null)
+              {
+                return null
+              }
+
+              const asyncPrefix = node.async ? 'async ' : ''
+              const signature = sourceCode.text.slice(
+                sigStartNode.range[0],
+                lastBeforeBody.range[1],
+              )
+
+              return fixer.replaceTextRange(
+                [node.range[0], lastBeforeBody.range[1]],
+                `const ${funcName} = ${asyncPrefix}${signature} =>`,
+              )
+            },
+        })
+
+        return
+      }
+
+      const isClassOrObjectMethod = parent !== undefined && (
+        parent.type === 'MethodDefinition'
+        || (parent.type === 'Property' && (parent.method || parent.kind === 'get' || parent.kind === 'set'))
+      )
+
+      if (isClassOrObjectMethod)
+      {
+        return
+      }
+
+      context.report({
+        node,
+        message: 'Use an arrow function instead of a function expression.',
+        fix: scope.usesDynamicBinding
+          ? null
+          : (fixer) =>
+          {
+            const sigStartNode = node.typeParameters ?? sourceCode.getFirstToken(
+              node,
+              (token) => token.value === '(',
+            )
+            const lastBeforeBody = sourceCode.getTokenBefore(node.body)
+
+            if (sigStartNode === null || lastBeforeBody === null)
+            {
+              return null
+            }
+
+            const asyncPrefix = node.async ? 'async ' : ''
+            const signature = sourceCode.text.slice(
+              sigStartNode.range[0],
+              lastBeforeBody.range[1],
+            )
+
+            return fixer.replaceTextRange(
+              [node.range[0], lastBeforeBody.range[1]],
+              `${asyncPrefix}${signature} =>`,
+            )
+          },
+      })
+    }
+
+    return {
+      'FunctionDeclaration': enterScope,
+      'FunctionExpression': enterScope,
+      'ArrowFunctionExpression': enterScope,
+      'ArrowFunctionExpression:exit': () =>
+      {
+        scopeStack.pop()
+      },
+      'ThisExpression': markDynamicBinding,
+      'Identifier[name="arguments"]': markDynamicBinding,
+      'FunctionDeclaration:exit': exitAndValidate,
+      'FunctionExpression:exit': exitAndValidate,
+    }
+  },
+}
+
+const localPlugin = {
+  rules: {
+    'prefer-arrow-function': preferArrowFunctionRule,
+  },
+}
+
 const stylisticAndSortRules = {
   'curly': ['error', 'all'],
+  'prefer-arrow-callback': ['error', { allowNamedFunctions: false, allowUnboundThis: true }],
+  'local/prefer-arrow-function': 'error',
   '@stylistic/brace-style': ['error', 'allman', { allowSingleLine: false }],
   '@stylistic/indent': ['error', 2, { SwitchCase: 1 }],
   '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
@@ -65,6 +215,7 @@ export default defineConfig(
     extends: [js.configs.recommended],
     plugins: {
       '@stylistic': stylistic,
+      local: localPlugin,
       perfectionist,
     },
     rules: {
@@ -86,6 +237,7 @@ export default defineConfig(
     },
     plugins: {
       '@stylistic': stylistic,
+      local: localPlugin,
       perfectionist,
     },
     rules: {

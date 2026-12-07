@@ -15,7 +15,7 @@ export type ParsedRuleNotation = {
 /**
  * Convierte una cadena de dígitos `0-8` en un bitmask de 9 bits.
  */
-function buildRuleMask(digits: string): number
+const buildRuleMask = (digits: string): number =>
 {
   let mask = 0
 
@@ -31,7 +31,7 @@ function buildRuleMask(digits: string): number
 /**
  * Serializa un bitmask de 9 bits en dígitos ordenados de menor a mayor.
  */
-function formatMaskDigits(mask: number): string
+const formatMaskDigits = (mask: number): string =>
 {
   let digits = ''
 
@@ -49,7 +49,7 @@ function formatMaskDigits(mask: number): string
 /**
  * Valida y compila una notación `B.../S...` a su forma canónica y bitmasks.
  */
-export function parseRuleNotation(raw: string): ParsedRuleNotation
+export const parseRuleNotation = (raw: string): ParsedRuleNotation =>
 {
   const trimmed = raw.trim()
   const match = RULE_NOTATION_PATTERN.exec(trimmed)

@@ -7,7 +7,7 @@ const UINT64_MASK = 0xffffffffffffffffn
 /**
  * Calcula un hash FNV-1a de 64 bits sobre un buffer binario.
  */
-export function hashGridBuffer(buffer: Readonly<Uint8Array>): bigint
+export const hashGridBuffer = (buffer: Readonly<Uint8Array>): bigint =>
 {
   let hash = FNV_OFFSET_BASIS_64
 
@@ -23,7 +23,7 @@ export function hashGridBuffer(buffer: Readonly<Uint8Array>): bigint
 /**
  * Calcula el hash FNV-1a de 64 bits del buffer actual del tablero.
  */
-export function hashGrid(grid: IReadonlyGrid): bigint
+export const hashGrid = (grid: IReadonlyGrid): bigint =>
 {
   return hashGridBuffer(grid.getRawBuffer())
 }

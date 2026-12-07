@@ -1,12 +1,12 @@
 /**
  * Verifica si una coordenada entera `(x, y)` se encuentra dentro de los límites `[0, width) x [0, height)`.
  */
-export function isCoordinateWithinBounds(
+export const isCoordinateWithinBounds = (
   x: number,
   y: number,
   width: number,
   height: number,
-): boolean
+): boolean =>
 {
   if (!Number.isInteger(x) || !Number.isInteger(y))
   {
@@ -19,12 +19,12 @@ export function isCoordinateWithinBounds(
 /**
  * Valida que la coordenada `(x, y)` pertenezca a los límites del tablero o lanza `RangeError`.
  */
-export function assertCoordinateWithinBounds(
+export const assertCoordinateWithinBounds = (
   x: number,
   y: number,
   width: number,
   height: number,
-): void
+): void =>
 {
   if (!isCoordinateWithinBounds(x, y, width, height))
   {
@@ -37,12 +37,12 @@ export function assertCoordinateWithinBounds(
 /**
  * Convierte una coordenada validada `(x, y)` en su índice lineal `y * width + x`.
  */
-export function toLinearIndex(
+export const toLinearIndex = (
   x: number,
   y: number,
   width: number,
   height: number,
-): number
+): number =>
 {
   assertCoordinateWithinBounds(x, y, width, height)
 

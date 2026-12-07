@@ -9,7 +9,7 @@ const UINT64_MASK = 0xffffffffffffffffn
 /**
  * Compara dos buffers byte a byte para confirmar igualdad exacta.
  */
-function buffersEqual(a: Readonly<Uint8Array>, b: Readonly<Uint8Array>): boolean
+const buffersEqual = (a: Readonly<Uint8Array>, b: Readonly<Uint8Array>): boolean =>
 {
   for (let i = 0; i < a.length; i += 1)
   {

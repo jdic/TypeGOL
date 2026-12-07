@@ -52,7 +52,7 @@ export type HistoryCapacity = number & { readonly [HISTORY_CAPACITY_BRAND]: 'His
 /**
  * Valida y construye un ancho de tablero (`GridWidth`).
  */
-export function createGridWidth(value: number): GridWidth
+export const createGridWidth = (value: number): GridWidth =>
 {
   if (!Number.isInteger(value) || value < 1)
   {
@@ -65,7 +65,7 @@ export function createGridWidth(value: number): GridWidth
 /**
  * Valida y construye un alto de tablero (`GridHeight`).
  */
-export function createGridHeight(value: number): GridHeight
+export const createGridHeight = (value: number): GridHeight =>
 {
   if (!Number.isInteger(value) || value < 1)
   {
@@ -78,7 +78,7 @@ export function createGridHeight(value: number): GridHeight
 /**
  * Valida y construye un contador de generaciones (`GenerationCount`).
  */
-export function createGenerationCount(value: number): GenerationCount
+export const createGenerationCount = (value: number): GenerationCount =>
 {
   if (!Number.isInteger(value) || value < 0)
   {
@@ -91,7 +91,7 @@ export function createGenerationCount(value: number): GenerationCount
 /**
  * Valida y construye una frecuencia de ticks por segundo (`TicksPerSecond`).
  */
-export function createTicksPerSecond(value: number): TicksPerSecond
+export const createTicksPerSecond = (value: number): TicksPerSecond =>
 {
   if (!Number.isFinite(value) || value <= 0)
   {
@@ -104,7 +104,7 @@ export function createTicksPerSecond(value: number): TicksPerSecond
 /**
  * Valida y construye una capacidad de historial (`HistoryCapacity`).
  */
-export function createHistoryCapacity(value: number): HistoryCapacity
+export const createHistoryCapacity = (value: number): HistoryCapacity =>
 {
   if (!Number.isInteger(value) || value < 0)
   {

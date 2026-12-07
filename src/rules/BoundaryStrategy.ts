@@ -3,12 +3,12 @@ import type { BoundaryType, IBoundaryStrategy } from '@/types/global'
 /**
  * Suma los 8 vecinos de una celda interior sin comprobar límites ni usar módulo.
  */
-function countInteriorNeighbors(
+const countInteriorNeighbors = (
   buffer: Readonly<Uint8Array>,
   x: number,
   y: number,
   width: number,
-): number
+): number =>
 {
   const midRow = y * width
   const topRow = midRow - width

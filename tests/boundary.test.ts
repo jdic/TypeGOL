@@ -5,7 +5,7 @@ import { describe, expect, it } from 'bun:test'
 /**
  * Construye un `Uint8Array` a partir de filas ASCII (`'#'` = viva, `'.'` = muerta).
  */
-function createBuffer(rows: readonly string[]): Uint8Array
+const createBuffer = (rows: readonly string[]): Uint8Array =>
 {
   const width = rows[0]?.length ?? 0
   const buffer = new Uint8Array(rows.length * width)
@@ -26,14 +26,14 @@ function createBuffer(rows: readonly string[]): Uint8Array
 /**
  * Referencia de conteo usando `resolveIndex` para validar consistencia.
  */
-function countNeighborsByResolveIndex(
+const countNeighborsByResolveIndex = (
   boundary: IBoundaryStrategy,
   buffer: Readonly<Uint8Array>,
   x: number,
   y: number,
   width: number,
   height: number,
-): number
+): number =>
 {
   let total = 0
 

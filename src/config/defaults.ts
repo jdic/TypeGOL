@@ -39,7 +39,7 @@ export const SIMULATION_LIMITS = {
 /**
  * Construye una configuración inmutable con los valores por defecto.
  */
-export function createDefaultConfig(): Readonly<SimulationConfig>
+export const createDefaultConfig = (): Readonly<SimulationConfig> =>
 {
   return Object.freeze({
     width: createGridWidth(DEFAULT_CONFIG_VALUES.width),

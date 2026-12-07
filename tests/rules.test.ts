@@ -10,7 +10,7 @@ import { Grid } from '@/core/Grid'
 /**
  * Carga un patrón ASCII (`'#'` = viva, `'.'` = muerta) en un `Grid`.
  */
-function loadAsciiGrid(rows: readonly string[]): Grid
+const loadAsciiGrid = (rows: readonly string[]): Grid =>
 {
   const width = rows[0]?.length ?? 0
   const grid = new Grid(createGridWidth(width), createGridHeight(rows.length))
@@ -31,7 +31,7 @@ function loadAsciiGrid(rows: readonly string[]): Grid
 /**
  * Convierte el estado actual del tablero a filas ASCII para aserciones legibles.
  */
-function readAsciiGrid(grid: Grid): string[]
+const readAsciiGrid = (grid: Grid): string[] =>
 {
   const rows: string[] = []
 
@@ -53,12 +53,12 @@ function readAsciiGrid(grid: Grid): string[]
 /**
  * Avanza un número de generaciones sobre `grid` usando regla y bordes dados.
  */
-function advanceGenerations(
+const advanceGenerations = (
   grid: Grid,
   rule: IRuleStrategy,
   boundary: IBoundaryStrategy,
   generations: number,
-): void
+): void =>
 {
   for (let step = 0; step < generations; step += 1)
   {

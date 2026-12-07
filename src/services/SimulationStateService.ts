@@ -8,7 +8,7 @@ import {
 /**
  * Valida que un valor numérico sea un entero mayor o igual a cero.
  */
-function assertNonNegativeInteger(value: number, label: string): void
+const assertNonNegativeInteger = (value: number, label: string): void =>
 {
   if (!Number.isInteger(value) || value < 0)
   {
