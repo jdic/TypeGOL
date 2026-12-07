@@ -1,4 +1,12 @@
 export {
+  type TerminalRenderOptions,
+  type TerminalHudContext,
+  type TerminalRenderMode,
+  TerminalRenderService,
+  type ITerminalOutput,
+  ANSI_SEQUENCES,
+} from '@/adapters/TerminalRenderService'
+export {
   type BuiltinPatternId,
   BUILTIN_PATTERN_RLES,
   PatternRegistry,
