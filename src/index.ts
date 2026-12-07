@@ -1,4 +1,11 @@
 export {
+  type TerminalInputOptions,
+  mapInputChunkToCommands,
+  TerminalInputService,
+  DEFAULT_KEY_BINDINGS,
+  type ITerminalInput,
+} from '@/adapters/TerminalInputService'
+export {
   type TerminalRenderOptions,
   type TerminalHudContext,
   type TerminalRenderMode,
