@@ -1,3 +1,8 @@
+export {
+  type BuiltinPatternId,
+  BUILTIN_PATTERN_RLES,
+  PatternRegistry,
+} from '@/patterns/PatternRegistry'
 export type {
   SimulationEngineDependencies,
   LoadCoordinatesOptions,
@@ -25,6 +30,7 @@ export { ConfigBuilder } from '@/config/ConfigBuilder'
 export { HighLifeRule } from '@/rules/HighLifeRule'
 export { TimeManager } from '@/utils/TimeManager'
 export { ConwayRule } from '@/rules/ConwayRule'
+export { parseRle } from '@/patterns/RleParser'
 export {
   createGenerationCount,
   createHistoryCapacity,
